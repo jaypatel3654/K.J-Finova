@@ -8,7 +8,7 @@ Serve the repository root with `python3 -m http.server 8080 --bind 127.0.0.1` an
 
 ## Hosting and sign-in
 
-The static frontend consists of index.html and cloud.js. If hosting via GitHub Pages, publish from main at the repository root. Before onboarding users, set Supabase Authentication → URL Configuration → Site URL to the final HTTPS app address so confirmation links return there. Create an account with email and password, confirm the email if required, then sign in. The session is in memory only. Reloading requires signing in again.
+The static frontend consists of index.html and cloud.js. If hosting via GitHub Pages, publish from main at the repository root. Before onboarding users, set Supabase Authentication → URL Configuration → Site URL to the final HTTPS app address so confirmation links return there. Create an account with email and password, confirm the email if required, then sign in. The browser keeps a rotating Supabase refresh token for future visits. Sign out on shared devices. Clearing site data or revoking the session requires another sign-in. Use a dedicated origin in production because browser storage is shared with other apps on the same origin.
 
 ## Storage
 
